@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attock Food Hub</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        wine: { 50:'#fdf2f4', 100:'#fce7eb', 200:'#f9d0d9', 300:'#f4a9ba', 400:'#ed7694', 500:'#e24872', 600:'#c9265a', 700:'#a91d4a', 800:'#8b1a40', 900:'#6e1636', 950:'#460a1e' },
+        cream: '#FFF8F0',
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; font-family: 'DM Sans', sans-serif; }
+.font-display { font-family: 'Playfair Display', serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a0a10; }
+::-webkit-scrollbar-thumb { background: #8b1a40; border-radius: 3px; }
+
+/* Animated gradient background */
+@keyframes bgShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.anim-bg { background: linear-gradient(135deg, #460a1e, #6e1636, #8b1a40, #a91d4a, #6e1636); background-size: 400% 400%; animation: bgShift 12s ease infinite; }
+
+/* Fade in */
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.fade-up { animation: fadeUp 0.6s ease forwards; opacity:0; }
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.2s; }
+.fade-up-d3 { animation-delay: 0.3s; }
+.fade-up-d4 { animation-delay: 0.4s; }
+.fade-up-d5 { animation-delay: 0.5s; }
+
+/* Pulse glow */
+@keyframes pulseGlow { 0%,100%{box-shadow:0 0 20px rgba(169,29,74,0.3)} 50%{box-shadow:0 0 40px rgba(169,29,74,0.6)} }
+.pulse-glow { animation: pulseGlow 2s ease infinite; }
+
+/* Spin loader */
+@keyframes spinLoader { to{transform:rotate(360deg)} }
+.spin-loader { width:48px; height:48px; border:4px solid rgba(255,255,255,0.2); border-top-color:#ed7694; border-radius:50%; animation: spinLoader 0.8s linear infinite; }
+
+/* Float animation */
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.float-anim { animation: floatY 3s ease-in-out infinite; }
+
+/* Card hover */
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(70,10,30,0.2); }
+
+/* Star rating */
+.star-filled { color: #e24872; }
+.star-empty { color: #ddd; }
+
+/* Toast */
+@keyframes slideIn { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes slideOut { from{transform:translateX(0);opacity:1} to{transform:translateX(100%);opacity:0} }
+.toast-in { animation: slideIn 0.3s ease forwards; }
+.toast-out { animation: slideOut 0.3s ease forwards; }
+
+/* Header parallax */
+.header-bg { background: linear-gradient(135deg, #460a1e 0%, #8b1a40 40%, #a91d4a 70%, #6e1636 100%); position: relative; overflow: hidden; }
+.header-bg::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at 20% 80%, rgba(237,118,148,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(201,38,90,0.2) 0%, transparent 50%); }
+.header-bg::after { content:''; position:absolute; inset:0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+
+/* Map placeholder styling */
+.map-container { background: linear-gradient(135deg, #1a0a10, #2d1520); border: 2px solid #8b1a40; border-radius: 12px; position: relative; overflow: hidden; }
+.map-pin { position: absolute; cursor: pointer; transition: transform 0.2s; }
+.map-pin:hover { transform: scale(1.3); z-index: 10; }
+
+/* Tab active */
+.tab-active { background: linear-gradient(135deg, #a91d4a, #c9265a); color: white; }
+.tab-inactive { background: rgba(139,26,64,0.1); color: #8b1a40; }
+
+/* Toggle switch */
+.toggle-track { width: 44px; height: 24px; border-radius: 12px; position: relative; cursor: pointer; transition: background 0.3s; }
+.toggle-thumb { width: 20px; height: 20px; border-radius: 50%; background: white; position: absolute; top: 2px; transition: left 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-[#1a0a10] text-white overflow-auto"><!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2"></div><!-- ===== AUTH SCREEN ===== -->
+  <div id="authScreen" class="h-full w-full flex items-center justify-center anim-bg">
+   <div class="w-full max-w-md mx-4 fade-up"><!-- Logo -->
+    <div class="text-center mb-8">
+     <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm mb-4 pulse-glow"><span class="text-4xl">🍽️</span>
+     </div>
+     <h1 id="authTitle" class="font-display text-3xl font-bold text-white">Attock Food Hub</h1>
+     <p id="authTagline" class="text-pink-200 mt-2 text-sm">Discover the best food in Attock</p>
+    </div><!-- Auth Card -->
+    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/10"><!-- Tab Toggle -->
+     <div class="flex rounded-xl overflow-hidden mb-6 bg-white/5"><button id="loginTab" onclick="switchAuthTab('login')" class="flex-1 py-3 text-sm font-semibold transition-all tab-active rounded-xl">Login</button> <button id="signupTab" onclick="switchAuthTab('signup')" class="flex-1 py-3 text-sm font-semibold transition-all tab-inactive rounded-xl">Sign Up</button>
+     </div><!-- Login Form -->
+     <form id="loginForm" onsubmit="handleAuth(event,'login')">
+      <div class="space-y-4">
+       <div><label for="loginEmail" class="block text-xs text-pink-200 mb-1 font-medium">Email</label> <input id="loginEmail" type="email" required placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 transition text-sm">
+       </div>
+       <div><label for="loginPass" class="block text-xs text-pink-200 mb-1 font-medium">Password</label> <input id="loginPass" type="text" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 transition text-sm">
+       </div><button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-wine-700 to-wine-500 text-white font-semibold hover:from-wine-600 hover:to-wine-400 transition-all shadow-lg shadow-wine-900/50 text-sm">Login</button>
+      </div>
+      <p class="text-center text-white/30 text-xs mt-4">Demo Mode — any credentials work</p>
+     </form><!-- Signup Form -->
+     <form id="signupForm" class="hidden" onsubmit="handleAuth(event,'signup')">
+      <div class="space-y-4">
+       <div><label for="signupName" class="block text-xs text-pink-200 mb-1 font-medium">Full Name</label> <input id="signupName" type="text" required placeholder="Muhammad Ali" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 transition text-sm">
+       </div>
+       <div><label for="signupEmail" class="block text-xs text-pink-200 mb-1 font-medium">Email</label> <input id="signupEmail" type="email" required placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 transition text-sm">
+       </div>
+       <div><label for="signupPass" class="block text-xs text-pink-200 mb-1 font-medium">Password</label> <input id="signupPass" type="text" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 transition text-sm">
+       </div><button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-wine-700 to-wine-500 text-white font-semibold hover:from-wine-600 hover:to-wine-400 transition-all shadow-lg shadow-wine-900/50 text-sm">Create Account</button>
+      </div>
+      <p class="text-center text-white/30 text-xs mt-4">Demo Mode — account created locally</p>
+     </form>
+    </div>
+   </div>
+  </div><!-- ===== LOADING SCREEN ===== -->
+  <div id="loadingScreen" class="hidden h-full w-full flex flex-col items-center justify-center anim-bg">
+   <div class="float-anim mb-6"><span class="text-6xl">🍽️</span>
+   </div>
+   <div class="spin-loader mb-4"></div>
+   <p class="text-pink-200 font-medium text-lg font-display">Preparing your food journey...</p>
+   <div class="flex gap-1 mt-4"><span class="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style="animation-delay:0s"></span> <span class="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style="animation-delay:0.1s"></span> <span class="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style="animation-delay:0.2s"></span>
+   </div>
+  </div><!-- ===== MAIN APP ===== -->
+  <div id="mainApp" class="hidden h-full w-full flex flex-col"><!-- HEADER -->
+   <header class="header-bg relative z-30 shrink-0">
+    <div class="relative z-10"><!-- Top Nav -->
+     <div class="flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3"><button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg hover:bg-white/10 transition"> <i data-lucide="menu" class="w-5 h-5"></i> </button>
+       <div class="flex items-center gap-2"><span class="text-2xl">🍽️</span>
+        <h1 id="headerTitle" class="font-display font-bold text-lg hidden sm:block">Attock Food Hub</h1>
+       </div>
+      </div><!-- Search Bar -->
+      <div class="flex-1 max-w-md mx-4">
+       <div class="relative"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40"></i> <input id="globalSearch" type="text" placeholder="Search food, stalls, restaurants..." oninput="handleSearch(this.value)" class="w-full pl-10 pr-4 py-2 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 transition text-sm">
+       </div>
+      </div><!-- Nav Icons -->
+      <nav class="flex items-center gap-1" aria-label="Main navigation"><button onclick="navigateTo('home')" title="Home" class="p-2 rounded-lg hover:bg-white/10 transition"> <i data-lucide="home" class="w-5 h-5"></i> </button> <button onclick="navigateTo('cart')" title="Cart" class="p-2 rounded-lg hover:bg-white/10 transition relative"> <i data-lucide="shopping-cart" class="w-5 h-5"></i> <span id="cartBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-pink-500 rounded-full text-xs flex items-center justify-center font-bold">0</span> </button> <button onclick="navigateTo('settings')" title="Settings" class="p-2 rounded-lg hover:bg-white/10 transition"> <i data-lucide="settings" class="w-5 h-5"></i> </button>
+      </nav>
+     </div><!-- Breadcrumb / Page Title -->
+     <div id="pageHeader" class="px-4 pb-4">
+      <h2 id="pageTitle" class="font-display text-2xl font-bold">Welcome back!</h2>
+      <p id="pageSubtitle" class="text-pink-200 text-sm mt-1">Choose your food adventure</p>
+     </div>
+    </div>
+   </header><!-- Mobile Menu Overlay -->
+   <div id="mobileMenu" class="hidden fixed inset-0 z-40">
+    <div class="absolute inset-0 bg-black/60" onclick="toggleMobileMenu()"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-72 bg-[#2d1520] p-6 flex flex-col gap-2">
+     <div class="flex items-center justify-between mb-6"><span class="font-display font-bold text-lg">Menu</span> <button onclick="toggleMobileMenu()" class="p-2 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+     </div><button onclick="navigateTo('home');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="home" class="w-5 h-5"></i> Home</button> <button onclick="navigateTo('stalls');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="store" class="w-5 h-5"></i> Street Stalls</button> <button onclick="navigateTo('restaurants');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="utensils" class="w-5 h-5"></i> Restaurants</button> <button onclick="navigateTo('cart');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="shopping-cart" class="w-5 h-5"></i> Cart</button> <button onclick="navigateTo('map');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="map" class="w-5 h-5"></i> Map View</button> <button onclick="navigateTo('affiliate');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="share-2" class="w-5 h-5"></i> Affiliate</button> <button onclick="navigateTo('settings');toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left"><i data-lucide="settings" class="w-5 h-5"></i> Settings</button>
+     <div class="mt-auto pt-4 border-t border-white/10"><button onclick="handleLogout()" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-900/30 transition text-red-300 text-left w-full"><i data-lucide="log-out" class="w-5 h-5"></i> Logout</button>
+     </div>
+    </div>
+   </div><!-- MAIN CONTENT AREA -->
+   <main id="mainContent" class="flex-1 overflow-auto bg-gradient-to-b from-[#1a0a10] to-[#2d1520]"><!-- ===== HOME PAGE ===== -->
+    <section id="homePage" class="p-4 md:p-6 max-w-6xl mx-auto w-full"><!-- Two Main Cards -->
+     <div class="grid md:grid-cols-2 gap-6 mb-8"><!-- Street Stalls Card --> <button onclick="navigateTo('stalls')" class="card-hover group relative overflow-hidden rounded-2xl bg-gradient-to-br from-wine-800 to-wine-950 p-8 text-left border border-wine-700/30 fade-up fade-up-d1">
+       <div class="absolute top-4 right-4 text-6xl opacity-20 group-hover:opacity-40 transition">
+        🛒
+       </div>
+       <div class="relative z-10">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-wine-600/30 mb-4"><i data-lucide="store" class="w-7 h-7 text-pink-300"></i>
+        </div>
+        <h3 class="font-display text-2xl font-bold mb-2">Local Street Stalls</h3>
+        <p class="text-pink-200/70 text-sm mb-4">Discover authentic street food, chaat, tikka, and local specialties from Attock's famous stalls</p>
+        <div class="flex items-center gap-2 text-pink-300 text-sm font-medium"><span>Explore stalls</span> <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+        </div>
+       </div></button> <!-- Restaurants Card --> <button onclick="navigateTo('restaurants')" class="card-hover group relative overflow-hidden rounded-2xl bg-gradient-to-br from-wine-700 to-wine-900 p-8 text-left border border-wine-600/30 fade-up fade-up-d2">
+       <div class="absolute top-4 right-4 text-6xl opacity-20 group-hover:opacity-40 transition">
+        🍴
+       </div>
+       <div class="relative z-10">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-wine-500/30 mb-4"><i data-lucide="utensils" class="w-7 h-7 text-pink-300"></i>
+        </d
